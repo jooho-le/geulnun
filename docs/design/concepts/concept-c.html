@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>글눈 | 집중 모드</title>
+<style>
+/* Hallmark v2.0.0 | custom app concept | Apple España | 큰 활자, 푸른 지문 그래픽, 한 가지 대표 행동 */
+/* Critique: 실제 지문에서 뽑은 문장이 첫 화면의 시각적 초점이다. 모바일에서 훈련 문구보다 그래픽이 먼저 눈에 들어올 수 있다. */
+:root{--page:#f5f5f7;--paper:#ffffff;--ink:#1d1d1f;--muted:#515156;--accent:#005dbb;--signal:#dcecff;--line:#85858b;--radius:24px;--gallery-blue:#e5f0ff;--gallery-edge:#bfd5f4;--gallery-fold:#c7ddfd;--gallery-paper:#f9fcff;--gallery-ink:#082b61;--gallery-caption:#315884;--gallery-blue-ink:#004da8;--header-line:#e3e3e7;--heading:system-ui,sans-serif;--body:system-ui,sans-serif}
+
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 var(--body);word-break:keep-all;overflow-wrap:anywhere}
+header{border-bottom:1px solid var(--line)}
+.bar{max-width:1030px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wordmark{font:700 1.45rem var(--heading);color:var(--ink);text-decoration:none}
+main{width:100%;margin:auto;padding:24px 22px 64px}
+h1,h2,h3{font-family:var(--heading);line-height:1.22;overflow-wrap:break-word;min-width:0;margin:0 0 12px}
+h1{font-size:clamp(2rem,6vw,4rem);letter-spacing:-.045em}
+h2{font-size:1.5rem}
+p{margin:0 0 16px}
+small,.meta{color:var(--muted)}
+button,textarea,select{font:inherit;color:inherit}
+button,select{min-height:44px}
+button{border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);padding:9px 15px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:disabled{opacity:.66;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:750}
+.quiet{background:transparent}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+.home-grid,.list{display:grid;gap:12px;margin:20px 0}
+.home-grid strong,.home-grid span{display:block}
+.home-grid span{color:var(--muted);margin-top:4px}
+.panel,.reading{background:var(--paper);border-radius:var(--radius);padding:clamp(16px,4vw,32px)}
+.reading{font-size:1.16rem;line-height:1.9}
+.reading p:last-child{margin-bottom:0}
+.workspace{max-width:760px}
+details{margin:16px 0}
+summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:700}
+textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:12px;resize:vertical}
+label{display:block}
+fieldset{border:0;margin:12px 0 20px;padding:0;min-width:0}
+legend{font-weight:750;padding:0;margin:0 0 8px}
+.option{display:flex;align-items:center;gap:10px;min-height:48px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;margin:6px 0;background:var(--paper)}
+.option:has(input:checked){border-color:var(--accent);background:var(--signal)}
+input{accent-color:var(--accent);flex-shrink:0}
+.list button{text-align:left;display:grid;gap:4px}
+mark{background:var(--signal);color:var(--ink)}
+blockquote{margin:12px 0;padding:10px 14px;border-left:4px solid var(--accent);background:var(--signal)}
+.answer{white-space:pre-wrap;overflow-wrap:anywhere}
+.progress{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 23px;color:var(--muted);font-size:.92rem}
+.progress span[aria-current]{font-weight:800;color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+.error{color:var(--ink);font-weight:700}
+footer{margin-top:35px;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:620px){main{padding:18px 16px 48px}.bar{padding-inline:16px}.actions button{flex-grow:1}}
+
+main{max-width:1030px}.intro{text-align:center;padding:32px 0}.home-grid{display:grid;grid-template-columns:repeat(4,1fr)}.home-grid button{text-align:left;border-color:var(--page);min-height:132px}.home-grid strong{font-size:1.35rem}.primary{border-radius:999px}.reading{max-width:620px;margin-inline:auto}.workspace{max-width:740px;margin-inline:auto}
+
+/* Shared learning controls and layout */
+.bar{min-height:70px}
+.wordmark{font-size:1.85rem;letter-spacing:-.065em}
+.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.section-title h2{margin:0}
+.home-grid{margin-top:14px}
+.home-grid button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;column-gap:14px;padding:18px}
+.home-grid span,.home-grid strong,.home-grid .task-symbol{grid-column:1}
+.entry-arrow{grid-area:2 / 2 / 4 / 3;align-self:center;font-size:1.3rem;font-style:normal;color:var(--accent)}
+.task-symbol{width:34px;height:34px;display:grid;place-items:center;color:var(--accent);background:var(--signal);border-radius:5px;margin:0 0 14px;font-size:1.2rem;font-weight:800}
+.page-top{margin-bottom:22px}
+.page-top h1{margin:12px 0}
+.section-note{color:var(--muted)}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0}
+.filter-row button[aria-pressed=true]{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.list .entry{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:17px 20px;gap:6px 15px}
+.entry .entry-arrow{grid-row:1 / 4}
+.entry-title{font-size:1.16rem}
+.entry-copy{color:var(--muted);font-size:.93rem}
+.entry-meta{display:flex;flex-wrap:wrap;gap:8px}
+.entry-meta span{border:1px solid var(--line);border-radius:99px;padding:0 8px;white-space:nowrap;font-size:.82rem;color:var(--muted)}
+.reading p{margin:0 0 18px}
+.reading p:last-of-type{margin-bottom:20px}
+.reading small{display:block;border-top:1px solid var(--line);padding-top:12px}
+.progress{gap:0;border-bottom:1px solid var(--line);margin-bottom:20px}
+.progress span{padding:7px 12px;border-bottom:3px solid transparent}
+.progress span[aria-current]{border-color:var(--accent);text-decoration:none}
+.answer-count{display:block;text-align:right;margin-top:5px}
+.panel form,.panel fieldset{max-width:100%}
+.feedback-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:16px}
+.feedback-pair section{min-width:0;border-top:3px solid var(--line);padding-top:12px}
+.feedback-pair section:last-child{border-color:var(--accent)}
+.checklist{display:grid;gap:6px;padding-left:0;list-style:none}
+.review{margin-top:24px}
+@media(max-width:680px){.feedback-pair{grid-template-columns:1fr}}
+
+
+/* The home cover uses corresponding words from the reading passage. */
+header{background:var(--paper);border-color:var(--header-line)}
+main,.bar{max-width:1216px}
+.bar{min-height:64px}
+header .quiet{background:var(--page);border-color:var(--header-line);font-weight:620}
+.home-lead{
+  display:grid;
+  grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr);
+  align-items:center;
+  gap:clamp(25px,5.5vw,78px);
+  padding:clamp(26px,5.2vw,65px);
+  margin:18px 0 38px;
+  background:var(--paper);
+  border-radius:34px;
+}
+.intro{text-align:left;padding:0}
+.intro h1{
+  margin:0 0 16px;
+  font-size:clamp(2.65rem,5.5vw,4.85rem);
+  font-weight:720;
+  line-height:1.06;
+  letter-spacing:-.058em;
+}
+.intro h1 span{display:block;color:var(--gallery-blue-ink)}
+.intro>p{color:var(--muted);font-size:clamp(1rem,1.5vw,1.2rem);margin-bottom:25px}
+.feature{border-top:1px solid var(--header-line);padding-top:17px}
+.feature-caption{display:flex;flex-wrap:wrap;gap:5px 12px;margin:0 0 9px;color:var(--muted);font-size:.88rem}
+.feature-title{font-size:clamp(1.15rem,2vw,1.53rem);letter-spacing:-.035em;margin:0 0 13px}
+.feature .primary{display:inline-flex;align-items:center;gap:16px;padding-inline:15px}
+.feature .primary span{font-size:1.15rem;transition:transform 200ms ease}
+.cover-art{
+  position:relative;
+  display:grid;
+  min-height:300px;
+  aspect-ratio:1.23;
+  isolation:isolate;
+  overflow:hidden;
+  align-items:center;
+  justify-items:center;
+  margin:0;
+  background:var(--gallery-blue);
+  color:var(--gallery-ink);
+  border-radius:24px;
+}
+.cover-art::before,.cover-art::after{
+  content:"";
+  position:absolute;
+  inset:7% 7%;
+  border:1px solid var(--gallery-edge);
+  border-radius:17px;
+  pointer-events:none;
+}
+.cover-art::after{inset:11% 10%;border-radius:13px}
+.cover-sheet{
+  position:relative;
+  z-index:1;
+  width:80%;
+  padding:clamp(17px,3vw,37px);
+  border:1px solid var(--gallery-edge);
+  border-radius:16px;
+  background:var(--gallery-paper);
+  transform:rotate(-6deg);
+  animation:sheet-in 560ms cubic-bezier(.2,.76,.25,1) both;
+}
+.cover-sheet::after{
+  content:"";
+  position:absolute;
+  inset:0 0 auto auto;
+  width:13%;
+  aspect-ratio:1;
+  background:var(--gallery-fold);
+  border-radius:0 15px 0 6px;
+  clip-path:polygon(0 0,100% 0,100% 100%);
+}
+.cover-caption{
+  display:block;
+  color:var(--gallery-caption);
+  font-size:clamp(.71rem,1.2vw,.93rem);
+  font-weight:660;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--gallery-edge);
+}
+.cover-words{
+  display:block;
+  margin:14px 0 1px;
+  font-size:clamp(1.5rem,3.3vw,3.1rem);
+  line-height:1.35;
+  font-weight:770;
+  letter-spacing:-.05em;
+}
+.cover-words span{display:block}
+.cover-words strong{position:relative;isolation:isolate;color:var(--gallery-blue-ink);font-weight:inherit}
+.cover-words strong::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:56% -4px 1px;
+  border-radius:3px;
+  background:var(--gallery-fold);
+  transform-origin:left;
+  animation:reveal-meaning 550ms 430ms cubic-bezier(.24,.74,.34,1) both;
+}
+.section-title{border-color:var(--header-line)}
+.section-title h2{font-size:clamp(1.55rem,3vw,2.1rem);letter-spacing:-.055em}
+.home-grid button{
+  border:1px solid var(--header-line);
+  border-radius:22px;
+  padding:19px 18px;
+  min-height:142px;
+}
+.home-grid strong{letter-spacing:-.04em}
+.task-symbol{border-radius:12px;background:var(--gallery-blue);color:var(--gallery-blue-ink)}
+.home-grid button,.feature button,.actions button,.list button{
+  transition:transform 180ms ease,background-color 180ms ease,border-color 180ms ease;
+}
+.home-grid button:active,.feature button:active,.actions button:active{transform:translateY(2px)}
+.entry-arrow{transition:transform 180ms ease}
+@media(hover:hover){
+  .feature button:hover span,.home-grid button:hover .entry-arrow,.list button:hover .entry-arrow{transform:translateX(4px)}
+  .home-grid button:hover{background:var(--gallery-paper);border-color:var(--gallery-edge);transform:translateY(-2px)}
+}
+.screen-enter{animation:screen-in 240ms ease-out both}
+.feedback-enter .feedback-pair section,.feedback-enter blockquote{animation:screen-in 330ms ease-out both}
+.feedback-enter .feedback-pair section+section{animation-delay:75ms}
+@keyframes screen-in{from{opacity:.38;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sheet-in{from{opacity:.55;transform:translateY(12px) rotate(-3deg)}to{opacity:1;transform:translateY(0) rotate(-6deg)}}
+@keyframes reveal-meaning{from{transform:scaleX(.06)}to{transform:scaleX(1)}}
+@media(max-width:760px){
+  .bar{min-height:58px;padding-block:7px}
+  .home-lead{grid-template-columns:1fr;gap:14px;padding:20px;margin:0 0 22px;border-radius:24px}
+  .intro h1{font-size:clamp(2.2rem,8.5vw,3.6rem);margin:0 0 10px}
+  .intro>p{margin-bottom:13px}
+  .feature{padding-top:11px}
+  .feature-title{margin-bottom:10px}
+  .cover-art{min-height:0;aspect-ratio:auto;border-radius:12px;justify-items:stretch}
+  .cover-art::before,.cover-art::after,.cover-caption,.cover-sheet::after{display:none}
+  .cover-sheet{
+    width:auto;
+    margin:0;
+    padding:10px 13px;
+    border:0;
+    border-left:3px solid var(--gallery-blue-ink);
+    border-radius:0;
+    background:transparent;
+    transform:none;
+    animation:screen-in 240ms ease-out both;
+  }
+  .cover-words{font-size:clamp(.87rem,3.65vw,1rem);line-height:1.55;letter-spacing:-.025em;margin:0}
+  .cover-words span{display:inline}
+  .home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+  .home-grid button{padding:10px;min-height:75px;min-width:0;border-radius:16px;column-gap:6px}
+  .home-grid strong{grid-area:1 / 1 / 2 / 2;font-size:1.05rem;align-self:center}
+  .home-grid .task-symbol{grid-area:1 / 2 / 2 / 3;width:27px;height:27px;margin:0;font-size:1rem}
+  .home-grid span{grid-column:1 / -1;font-size:.86rem;line-height:1.38;margin-top:5px}
+  .home-grid .entry-arrow{display:none}
+}
+@media(max-width:760px) and (max-height:740px){
+  .home-lead{gap:11px;padding:16px;margin-bottom:16px}
+  .intro h1{font-size:clamp(1.85rem,7.3vw,2.55rem)}
+  .intro>p{display:none}
+  .section-title{padding-bottom:6px}
+  .home-grid button{min-height:48px;align-content:center}
+  .home-grid span{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar"><a href="#home" class="wordmark" data-action="home">글눈</a><button class="quiet" data-action="diagnosis">간이 진단</button></div></header>
+<main id="home">
+<section class="home-lead" aria-labelledby="home-title">
+  <div class="intro">
+    <h1 id="home-title" tabindex="-1">짧게 읽고,<span>깊게 이해해요.</span></h1>
+    <p>글 한 편에서 핵심을 찾고 내 말로 정리해 보세요.</p>
+    <div class="feature">
+      <p class="feature-caption"><span>바로 읽기</span><span>일상 / 3분</span></p>
+      <h2 class="feature-title">도서관의 조용한 한 시간</h2>
+      <button class="primary" type="button" data-action="featured">이 글로 핵심 찾기 <span aria-hidden="true">›</span></button>
+    </div>
+  </div>
+  <figure class="cover-art" aria-label="표지 글귀. 모두 편하게 머물도록 자리를 나눴다.">
+    <div class="cover-sheet" aria-hidden="true">
+      <span class="cover-caption">도서관의 조용한 한 시간</span>
+      <span class="cover-words"><span>모두 편하게</span> <span>머물도록</span> <span><strong>자리를 나눴다.</strong></span></span>
+    </div>
+  </figure>
+</section>
+<div class="section-title"><h2>훈련 고르기</h2></div>
+<section class="home-grid" aria-label="훈련 선택"><button data-action="menu-0"><i class="task-symbol" aria-hidden="true">◎</i><strong>핵심 찾기</strong><span>글의 중심 내용을 골라요.</span><i class="entry-arrow" aria-hidden="true">›</i></button><button data-action="menu-1"><i class="task-symbol" aria-hidden="true">≡</i><strong>요약하기</strong><span>읽은 글을 자기 말로 줄여요.</span><i class="entry-arrow" aria-hidden="true">›</i></button><button data-action="menu-2"><i class="task-symbol" aria-hidden="true">⌕</i><strong>근거 찾기</strong><span>판단의 근거가 된 문장을 찾아요.</span><i class="entry-arrow" aria-hidden="true">›</i></button><button data-action="menu-3"><i class="task-symbol" aria-hidden="true">▤</i><strong>실전 독해</strong><span>세 문제를 한 번에 풀어요.</span><i class="entry-arrow" aria-hidden="true">›</i></button></section>
+<noscript><p>훈련 흐름을 살펴보려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+<footer><details><summary>시안 C · 집중 모드 검토 메모</summary><p>Apple España 레퍼런스의 밝은 여백, 큰 활자, 파란 행동 버튼을 바탕으로 지문의 한 구절을 표지처럼 구성했습니다.</p><p><strong>장점</strong> 첫 화면에서 지문과 대표 훈련을 바로 파악할 수 있다.</p><p><strong>모바일 구성</strong> 표지의 문장을 짧은 인용 띠로 표시하고, 네 가지 훈련을 두 열에 배치했다. 높이가 낮은 화면에서는 훈련 이름과 아이콘을 우선 표시한다.</p><p>지문과 문항은 비교용 예시입니다. 진단은 영역별 한 문항을 보여주며 AI 첨삭은 고정 예시입니다.</p></details></footer>
+</main>
+<script>
+const menus = [
+  ["핵심 찾기","중심 내용과 세부 사례를 구분해요."],
+  ["요약하기","중요한 뜻을 남겨 자기 말로 써요."],
+  ["근거 찾기","주장을 뒷받침하는 문장을 골라요."],
+  ["실전 독해","세 문항을 풀고 해설을 확인해요."]
+];
+const texts = [
+  {title:"도서관의 조용한 한 시간",tag:"일상",level:"기초",time:"3분",preview:"키보드 소리와 조용한 독서 사이에서, 도서관은 어떤 규칙을 만들었을까요?",body:["도서관에서는 시험 기간에만 한 시간 동안 키보드 소리가 나지 않는 자리를 운영한다.","이용자는 그 시간에도 다른 구역에서 노트북을 쓸 수 있다.","도서관은 글을 읽거나 손으로 메모하는 이용자와 노트북을 쓰는 이용자가 모두 편하게 머물도록 자리를 나눴다."],key:"도서관은 서로 다른 방식으로 공부하는 이용자를 위해 자리를 나눴다.",condition:"시험 기간에만 한 시간 동안 조용한 자리를 운영한다.",detail:"다른 구역에서는 노트북을 쓸 수 있다."},
+  {title:"공연 티켓의 빈자리",tag:"문화",level:"기초",time:"3분",preview:"예약을 지키면서 취소 표로 빈자리를 줄이는 현장 판매 규칙을 읽어 보세요.",body:["소극장은 공연 시작 전에 취소된 표만 현장에 다시 내놓는다.","현장 표는 공연 시작 30분 전부터 살 수 있다.","극장은 미리 예약한 사람의 자리를 지키면서 취소로 생긴 빈자리만 줄이려 한다."],key:"극장은 기존 예약을 지키면서 취소로 생긴 빈자리를 줄인다.",condition:"현장 표는 공연 시작 30분 전부터 판매한다.",detail:"취소된 표만 현장에 다시 나온다."}
+];
+const app = document.querySelector("main");
+const initial = app.innerHTML;
+let menu=0, item=0, tag="", view="home", draft={}, diagnosis=false;
+const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const btn = (label,action,style="") => `<button type="button" class="${style}" data-action="${action}">${label}</button>`;
+const actions = (...children) => `<div class="actions">${children.join("")}</div>`;
+const current = () => texts[item];
+const article = () => `<div class="reading">${current().body.map(p=>`<p>${p}</p>`).join("")}<small>출처: 시안용 자체 작성 지문</small></div>`;
+const metadata = text => `<div class="entry-meta"><span>${text.tag}</span><span>${text.level}</span><span>${text.time}</span><span>무료</span></div>`;
+const source = () => `<details><summary>원문 다시 보기</summary>${article()}</details>`;
+const step = n => `<nav class="progress" aria-label="훈련 진행">${["읽기","풀이","피드백"].map((label,i)=>`<span ${n===i?'aria-current="step"':""}>${i+1}. ${label}</span>`).join("")}</nav>`;
+const saveDraft = () => {
+  const form=app.querySelector("form");
+  if(form) draft=Object.fromEntries(new FormData(form));
+};
+function field(name,prompt,choices) {
+  return `<fieldset><legend>${prompt}</legend>${choices.map((choice,index)=>`<label class="option"><input type="radio" name="${name}" value="${index}" ${draft[name]===String(index)?"checked":""}>${choice}</label>`).join("")}</fieldset>`;
+}
+function writing(name,label) {
+  return `<label for="${name}">${label}</label><textarea id="${name}" name="${name}" aria-describedby="${name}-count">${esc(draft[name])}</textarea><small class="answer-count" id="${name}-count">${(draft[name]||"").length}자</small>`;
+}
+function exercise() {
+  const t=current();
+  const key=field("key","중심 내용은 무엇인가요?",[t.detail,t.key,"이용 방법은 누구에게나 항상 똑같다."]);
+  const evidence=field("evidence","중심 내용을 가장 잘 뒷받침하는 문장을 고르세요.",t.body);
+  const inference=field("inference","본문의 조건과 일치하는 설명은 무엇인가요?",["언제든 같은 조건이 적용된다.",t.condition]);
+  const summary=writing("summary","핵심과 적용 조건을 담아 두 문장 이내로 요약하세요.");
+  if(diagnosis) return key+summary+evidence+inference;
+  return [key,summary,evidence+writing("reason","이 문장을 고른 이유를 써 보세요."),key+evidence+inference][menu];
+}
+function feedback() {
+  const t=current();
+  const verdict=(name,expected) => draft[name]===expected?"정답":"다시 살펴보기";
+  if(diagnosis) return `<ul><li>핵심: ${verdict("key","1")} (1문항)</li><li>요약: 예시와 자기 비교 (1문항)</li><li>근거: ${verdict("evidence","2")} (1문항)</li><li>추론: ${verdict("inference","1")} (1문항)</li></ul><p>영역마다 한 문항만 확인했습니다.</p>`;
+  if(menu===1) return `<div class="feedback-pair"><section><h2>내 답안</h2><p class="answer">${esc(draft.summary)}</p></section><section><h2>예시 답안</h2><p>${t.key} ${t.condition}</p></section></div><h2>내 답안에 남겼는지 확인</h2><ul class="checklist"><li><label><input type="checkbox"> 지문 속 조치의 목적</label></li><li><label><input type="checkbox"> 조치가 적용되는 시간 또는 조건</label></li></ul>`;
+  let result="";
+  if(menu!==2) result+=`<p><strong>핵심 찾기: ${verdict("key","1")}</strong><br>${t.key} 개별 이용 조건은 이 목적을 설명하는 세부 내용입니다.</p>`;
+  if(menu!==0) result+=`<p><strong>근거 찾기: ${verdict("evidence","2")}</strong></p><blockquote>${t.body[2]}</blockquote><p>이 문장이 조치의 목적을 직접 설명합니다.</p>`;
+  if(menu===2) result+=`<p class="answer">내가 고른 이유: ${esc(draft.reason)}</p>`;
+  if(menu===3) result+=`<p><strong>조건 판단: ${verdict("inference","1")}</strong><br>${t.condition}</p>`;
+  return result;
+}
+function show(next) {
+  view=next;
+  const t=current();
+  if(next==="home") app.innerHTML=initial;
+  if(next==="list") {
+    const results=texts.map((text,index)=>({text,index})).filter(({text})=>!tag||text.tag===tag);
+    app.innerHTML=`<section class="workspace"><div class="page-top">${btn("훈련 메뉴","home","quiet")}<h1 tabindex="-1">${menus[menu][0]}</h1><p class="section-note">${menus[menu][1]}</p></div><div class="filter-row" role="group" aria-label="소재">${["","일상","문화","과학"].map((value,index)=>`<button type="button" data-action="tag-${index}" aria-pressed="${value===tag}">${value||"전체"}</button>`).join("")}</div><p class="meta" aria-live="polite">지문 ${results.length}편</p><div class="list">${results.map(({text,index})=>btn(`<strong class="entry-title">${text.title}</strong><span class="entry-copy">${text.preview}</span>${metadata(text)}<i class="entry-arrow" aria-hidden="true">›</i>`,"item-"+index,"entry")).join("")||`<p>해당 소재의 지문이 아직 없습니다.</p>${btn("필터 초기화","reset")}`}</div></section>`;
+  }
+  if(next==="read") app.innerHTML=`<section class="workspace">${step(0)}<div class="page-top"><h1 tabindex="-1">${t.title}</h1>${metadata(t)}</div>${article()}${actions(btn("풀이 시작","exercise","primary"),btn("목록으로","list","quiet"))}</section>`;
+  if(next==="exercise") app.innerHTML=`<section class="workspace">${diagnosis?"":step(1)}<div class="page-top"><h1 tabindex="-1">${diagnosis?"간이 진단":menus[menu][0]}</h1>${diagnosis?"":`<p class="meta">${t.title}</p>`}</div>${diagnosis?article():source()}<form class="panel" novalidate>${exercise()}<p class="error" role="alert"></p><button class="primary">${menu===3&&!diagnosis?"세 문항 제출":"답안 제출"}</button></form>${actions(btn(diagnosis?"훈련 메뉴":"읽기로",diagnosis?"home":"read","quiet"))}</section>`;
+  if(next==="feedback") app.innerHTML=`<section class="workspace">${diagnosis?"":step(2)}<h1 tabindex="-1">${diagnosis?"간이 진단 결과":"기본 피드백"}</h1><div class="panel">${feedback()}${source()}</div>${diagnosis?actions(btn("기본 훈련 고르기","home","primary")):actions(btn("다음 글","next","primary"),btn(menu===1?"답안 다시 쓰기":"다시 풀기","exercise"),...(menu===1?[btn("AI 첨삭 미리보기","ai","quiet")]:[]),btn("목록으로","list","quiet"))}</section>`;
+  if(next==="ai") app.innerHTML=`<section class="workspace"><h1 tabindex="-1">AI 첨삭 미리보기</h1><div class="panel"><p>예시 화면입니다. 입력한 답안은 외부로 전송하지 않습니다.</p><h2>수정 방향 예시</h2><p>운영 목적을 먼저 쓰고 적용 조건을 덧붙여 보세요.</p><blockquote>${t.body[0]}</blockquote></div>${actions(btn("답안 다시 쓰기","exercise","primary"),btn("기본 피드백","feedback","quiet"))}</section>`;
+  const screen = app.firstElementChild;
+  screen?.classList.add("screen-enter");
+  if(next==="feedback") screen?.classList.add("feedback-enter");
+  window.scrollTo(0,0);
+  app.querySelector("h1")?.focus({preventScroll:true});
+}
+document.addEventListener("click",event=>{
+  const control=event.target.closest("[data-action]");
+  if(!control)return;
+  event.preventDefault();
+  saveDraft();
+  const action=control.dataset.action;
+  if(action==="featured"){menu=0;item=0;tag="";draft={};diagnosis=false;show("read");return;}
+  if(action.startsWith("tag-")){
+    tag=["","일상","문화","과학"][Number(action.slice(4))];
+    show("list");
+    app.querySelector(`[data-action="${action}"]`).focus({preventScroll:true});
+    return;
+  }
+  if(action.startsWith("menu-")){menu=Number(action.slice(5));tag="";diagnosis=false;show("list");return;}
+  if(action.startsWith("item-")){const selection=Number(action.slice(5));if(item!==selection||view==="list")draft={};item=selection;show("read");return;}
+  if(action==="diagnosis"){item=0;draft={};diagnosis=true;show("exercise");return;}
+  if(action==="reset"){tag="";show("list");return;}
+  if(action==="next"){item=(item+1)%texts.length;draft={};tag="";show("list");return;}
+  show(action);
+});
+document.addEventListener("input",event=>{
+  if(event.target.tagName!=="TEXTAREA")return;
+  const count=document.getElementById(event.target.id+"-count");
+  if(count)count.textContent=event.target.value.length+"자";
+});
+document.addEventListener("submit",event=>{
+  if(!app.contains(event.target))return;
+  event.preventDefault();
+  saveDraft();
+  const required=diagnosis?["key","summary","evidence","inference"]:[["key"],["summary"],["evidence","reason"],["key","evidence","inference"]][menu];
+  const missing=required.find(name=>!draft[name]?.trim());
+  if(missing){event.target.querySelector(".error").textContent="답하지 않은 문항을 확인해 주세요.";event.target.querySelector(`[name="${missing}"]`).focus();return;}
+  show("feedback");
+});
+</script>
+</body>
+</html>

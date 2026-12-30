@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>글눈 · 읽기 훈련</title>
+  <link rel="stylesheet" href="../design-tokens.css">
+  <link rel="stylesheet" href="../design-ui.css">
+  <script defer src="preview.js"></script>
+</head>
+<body>
+  <a class="button skip" href="#content">본문으로 이동</a>
+  <header class="site-header">
+    <div class="shell topbar">
+      <a class="wordmark" href="./index.html" data-action="home"><span class="brand-mark" aria-hidden="true"></span>글눈</a>
+      <button class="button" type="button" data-action="diagnosis">간이 진단</button>
+    </div>
+  </header>
+  <main id="content" class="shell" tabindex="-1">
+    <section class="intro" aria-labelledby="home-title">
+      <div class="intro-copy">
+        <h1 id="home-title" tabindex="-1">짧게 읽고,<span>깊게 이해해요.</span></h1>
+        <p>글 한 편에서 핵심을 찾고 내 말로 정리해 보세요.</p>
+        <div class="feature">
+          <p class="meta">일상 / 3분</p>
+          <h2>도서관의 조용한 한 시간</h2>
+          <button class="button primary" type="button" data-action="featured">이 글로 핵심 찾기 <span aria-hidden="true">›</span></button>
+        </div>
+      </div>
+      <figure class="cover" aria-label="도서관의 조용한 한 시간에서 발췌">
+        <div class="cover-sheet">
+          <span class="meta">도서관의 조용한 한 시간</span>
+          <p>모두 편하게 머물도록 <mark>자리를 나눴다.</mark></p>
+        </div>
+      </figure>
+    </section>
+    <section class="training" aria-labelledby="training-title">
+      <h2 id="training-title">훈련 고르기</h2>
+      <div class="training-menu">
+        <button type="button" data-action="menu:0"><span class="glyph" aria-hidden="true">◎</span><strong>핵심 찾기</strong><small>글 전체의 중심 내용 고르기</small></button>
+        <button type="button" data-action="menu:1"><span class="glyph" aria-hidden="true">≡</span><strong>요약하기</strong><small>읽은 글을 자기 말로 줄이기</small></button>
+        <button type="button" data-action="menu:2"><span class="glyph" aria-hidden="true">⌕</span><strong>근거 찾기</strong><small>주장을 뒷받침하는 문장 찾기</small></button>
+        <button type="button" data-action="menu:3"><span class="glyph" aria-hidden="true">▤</span><strong>실전 독해</strong><small>지문 한 편으로 세 문항 풀기</small></button>
+      </div>
+    </section>
+    <noscript><p class="note">훈련을 체험하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+  </main>
+</body>
+</html>
